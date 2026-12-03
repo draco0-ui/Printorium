@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printorium — Custom 3D Printed Goods</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #141414;
+      --card-border: #2a2414;
+      --gold: #d4af37;
+      --gold-bright: #ffd700;
+      --text: #f5f2ea;
+      --muted: #b5ae9d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 36px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 32px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      color: var(--gold-bright);
+      letter-spacing: 2.5px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #332c19;
+      background: #0b0b0b;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0b0b0b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-pay:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-tag">Precision 3D Fabrication</div>
+      <h1>PRINTORIUM</h1>
+      <p>Custom 3D printed keychains, compact musical instruments, and precision robotics components—made to order.</p>
+    </header>
+
+    <main class="grid">
+      <!-- Product 1 -->
+      <article class="product-card" data-name="Precision Gear Keychain" data-price="199">
+        <div>
+          <div class="category">Keychain</div>
+          <h2 class="product-title">Precision Gear Keychain</h2>
+          <div class="price">₹199</div>
+          <p class="desc">Smooth interlocking 3D printed gear keychain with optional custom name or initials.</p>
+
+          <div class="field">
+            <label>Color</label>
+            <select class="color">
+              <option value="Gold">Gold</option>
+              <option value="Matte Black">Matte Black</option>
+              <option value="Silver">Silver</option>
+              <option value="Crimson Red">Crimson Red</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Filament Material</label>
+            <select class="material">
+              <option value="PLA">PLA</option>
+              <option value="PETG">PETG</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Quantity</label>
+            <input type="number" class="qty" min="1" max="50" value="1" />
+          </div>
+
+          <div class="field">
+            <label>Custom Note / Name (Optional)</label>
+            <input type="text" class="note" placeholder="e.g., Print 'ARJUN' on tag" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-wa" onclick="orderWhatsApp(this)">Order on WhatsApp</button>
+          <a class="btn-pay" href="https://rzp.io/your-payment-link" target="_blank" rel="noopener">Direct Pay Online</a>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card" data-name="Pocket Whistle & Mini Kalimba" data-price="499">
+        <div>
+          <div class="category">Musical Instrument</div>
+          <h2 class="product-title">Pocket Whistle & Mini Kalimba</h2>
+          <div class="price">₹499</div>
+          <p class="desc">Lightweight acoustic 3D printed pocket instrument tuned for crisp, clear notes.</p>
+
+          <div class="field">
+            <label>Color</label>
+            <select class="color">
+              <option value="Gold">Gold</option>
+              <option value="Matte Black">Matte Black</option>
+              <option value="Ivory White">Ivory White</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Filament Material</label>
+            <select class="material">
+              <option value="PLA">PLA</option>
+              <option value="PETG">PETG</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Quantity</label>
+            <input type="number" class="qty" min="1" max="50" value="1" />
+          </div>
+
+          <div class="field">
+            <label>Custom Note / Tuning Preference</label>
+            <input type="text" class="note" placeholder="e.g., Extra smooth mouthpiece" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-wa" onclick="orderWhatsApp(this)">Order on WhatsApp</button>
+          <a class="btn-pay" href="https://rzp.io/your-payment-link" target="_blank" rel="noopener">Direct Pay Online</a>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card" data-name="Servo & Sensor Robotics Mount Kit" data-price="349">
+        <div>
+          <div class="category">Robotics Component</div>
+          <h2 class="product-title">Servo & Sensor Robotics Mount Kit</h2>
+          <div class="price">₹349</div>
+          <p class="desc">Durable brackets and mounts engineered for hobby robotics, actuators, and sensors.</p>
+
+          <div class="field">
+            <label>Color</label>
+            <select class="color">
+              <option value="Matte Black">Matte Black</option>
+              <option value="Gold">Gold</option>
+              <option value="Slate Grey">Slate Grey</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Filament Material</label>
+            <select class="material">
+              <option value="PETG">PETG (Recommended)</option>
+              <option value="PLA">PLA</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Quantity</label>
+            <input type="number" class="qty" min="1" max="50" value="1" />
+          </div>
+
+          <div class="field">
+            <label>Custom Note / Hole or Fit Spec</label>
+            <input type="text" class="note" placeholder="e.g., Standard bracket fit" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-wa" onclick="orderWhatsApp(this)">Order on WhatsApp</button>
+          <a class="btn-pay" href="https://rzp.io/your-payment-link" target="_blank" rel="noopener">Direct Pay Online</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Printorium © 2026 • Custom 3D Printed Products
+    </footer>
+  </div>
+
+  <script>
+    // Replace with your WhatsApp number including country code (e.g., 919876543210), no '+' or spaces
+    const WHATSAPP_NUMBER = "917306362135";
+
+    function orderWhatsApp(buttonEl) {
+      const card = buttonEl.closest(".product-card");
+      const name = card.dataset.name;
+      const unitPrice = Number(card.dataset.price);
+      const color = card.querySelector(".color").value;
+      const material = card.querySelector(".material").value;
+      const qty = Math.max(1, Number(card.querySelector(".qty").value) || 1);
+      const note = card.querySelector(".note").value.trim() || "None";
+      const total = unitPrice * qty;
+
+      const message = [
+        "Hello Printorium, I would like to place an order:",
+        `• Product: ${name}`,
+        `• Color: ${color}`,
+        `• Material: ${material}`,
+        `• Quantity: ${qty}`,
+        `• Custom Note: ${note}`,
+        `• Total Estimate: ₹${total}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
